@@ -1,0 +1,30 @@
+const produk = [
+	{ nama: "Beras", harga: 15000, stok: 12},
+	{ nama: "Minyak", harga: 22000, stok: 4},
+	{ nama: "Gula", harga: 14000, stok: 20},
+	{ nama: "Telur", harga: 28000, stok: 7}
+
+]; 
+
+for (let i = 0; i < produk.length; i++) {
+	console.log(`${produk[i].nama}: Rp ${produk[i].harga} stok: ${produk[i].stok}`);
+}
+
+produk.push({ nama: "Kopi", harga: 5000, stok: 30});
+	
+
+const idx = produk.findIndex((p) => p.nama === "Minyak");
+if (idx !== -1) produk[idx].stok = 10;
+
+console.log(produk.length);
+
+const menipis = produk.filter((p) => p.stok <10);
+console.log("Perlu restock:", menipis.length);
+
+produk.sort((a, b) => b.harga - a.harga);
+console.log("Termahal:", produk[0].nama);
+
+const totalStok = produk.reduce((total, p) => total +  p.stok, 0);
+console.log("Total stok:", totalStok);
+
+
